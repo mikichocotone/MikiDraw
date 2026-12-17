@@ -258,11 +258,11 @@ jobs:
           # The files' processor name, as the in-app updater looks for it
           # (apps/tracedraw/src/updates.rs, asset_names): x86 for 32-bit.
           $arch = if ("${{ matrix.target }}" -like "i686-*") { "x86" } else { "x86_64" }
-          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" /DVersion=${{ steps.ver.outputs.version }} /DArch=$arch /DSrcDir="$PWD\$src" packaging\windows\tracedraw.iss
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" /DVersion=${{ steps.ver.outputs.version }} /DArch=$arch /DSrcDir="$PWD\$src" packaging\windows\MikiDraw.iss
           # The portable zip carries the settings folder, so it keeps its
           # preferences beside the program and writes nothing to %APPDATA%.
           Copy-Item -Recurse -Force packaging\windows\portable\tracedraw-settings "$src\tracedraw-settings"
-          Compress-Archive -Path "$src\tracedraw.exe","$src\tracedraw-cli.exe","$src\tracedraw-settings",README.md,LICENSE-MIT,LICENSE-APACHE -DestinationPath "dist\tracedraw-${{ steps.ver.outputs.version }}-windows-$arch-portable.zip"
+          Compress-Archive -Path "$src\tracedraw.exe","$src\tracedraw-cli.exe","$src\tracedraw-settings",README.md,LICENSE-MIT,LICENSE-APACHE -DestinationPath "dist\mikidraw-${{ steps.ver.outputs.version }}-windows-$arch-portable.zip"
 
       # The Microsoft Store package (the Store signs it). Attached to the
       # release once the Store identity variables are set; until then a
@@ -342,7 +342,7 @@ jobs:
           arch=$([[ "${{ matrix.target }}" == aarch64* ]] && echo arm64 || echo x86_64)
           packaging/linux/build-appimage.sh "${{ steps.ver.outputs.version }}" "target/${{ matrix.target }}/release" "$arch"
           rm -f dist/linuxdeploy.AppImage
-          tar -C "target/${{ matrix.target }}/release" -czf "dist/tracedraw-${{ steps.ver.outputs.version }}-linux-$arch.tar.gz" tracedraw tracedraw-cli
+          tar -C "target/${{ matrix.target }}/release" -czf "dist/mikidraw-${{ steps.ver.outputs.version }}-linux-$arch.tar.gz" tracedraw tracedraw-cli
 
       - uses: actions/upload-artifact@v4
         with:
@@ -373,8 +373,8 @@ jobs:
         id: ver
         shell: bash
         run: |
-          tgz=$(ls linux/tracedraw-*-linux-x86_64.tar.gz | head -n 1)
-          v=${tgz#linux/tracedraw-}; v=${v%-linux-x86_64.tar.gz}
+          tgz=$(ls linux/mikidraw-*-linux-x86_64.tar.gz | head -n 1)
+          v=${tgz#linux/mikidraw-}; v=${v%-linux-x86_64.tar.gz}
           echo "version=$v" >> "$GITHUB_OUTPUT"
           cp "$tgz" packaging/linux/flatpak/tracedraw-linux-x86_64.tar.gz
           bash packaging/linux/flatpak/manifest.sh local "$v" > packaging/linux/flatpak/io.github.tracedraw.TraceDraw.yml
@@ -382,13 +382,13 @@ jobs:
       - uses: flatpak/flatpak-github-actions/flatpak-builder@v6
         with:
           manifest-path: packaging/linux/flatpak/io.github.tracedraw.TraceDraw.yml
-          bundle: tracedraw-${{ steps.ver.outputs.version }}-linux-x86_64.flatpak
+          bundle: mikidraw-${{ steps.ver.outputs.version }}-linux-x86_64.flatpak
           upload-artifact: false
           cache: false
       - uses: actions/upload-artifact@v4
         with:
           name: tracedraw-flatpak
-          path: tracedraw-${{ steps.ver.outputs.version }}-linux-x86_64.flatpak
+          path: mikidraw-${{ steps.ver.outputs.version }}-linux-x86_64.flatpak
           if-no-files-found: error
 
   # The browser build: WebAssembly and WebGL 2, published to GitHub Pages
@@ -481,7 +481,7 @@ jobs:
           # worker, the manifest and the worker are valid and name files the
           # site holds (Node, no packages, no network).
           node scripts/web/check_pwa.mjs site
-          (cd site && zip -r "../dist/tracedraw-${{ steps.ver.outputs.version }}-web.zip" .)
+          (cd site && zip -r "../dist/mikidraw-${{ steps.ver.outputs.version }}-web.zip" .)
 
       # The font folder of the published page (web/fonts.txt): free fonts
       # the page fetches the first time a drawing's text needs them, so
@@ -703,7 +703,7 @@ jobs:
         run: |
           v="${RELEASE_TAG#v}"
           bash packaging/linux/flatpak/manifest.sh flathub "$v" "$GITHUB_SHA" \
-            "artifacts/tracedraw-$v-linux-x86_64.tar.gz" "artifacts/tracedraw-$v-linux-arm64.tar.gz" \
+            "artifacts/mikidraw-$v-linux-x86_64.tar.gz" "artifacts/mikidraw-$v-linux-arm64.tar.gz" \
             > artifacts/io.github.tracedraw.TraceDraw.yml
       - name: Drop the previous nightly
         if: env.RELEASE_TAG == ''

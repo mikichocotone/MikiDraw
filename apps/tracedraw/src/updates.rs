@@ -167,16 +167,16 @@ pub fn asset_names(version: &str, os: &str, arch: &str, kind: Kind) -> Vec<Strin
     let one = match (os, kind) {
         ("linux", Kind::AppImage) if arch == "x86_64" => {
             return vec![
-                format!("tracedraw-{version}-linux-amd64.AppImage"),
-                format!("tracedraw-{version}-linux-x86_64.AppImage"),
+                format!("mikidraw-{version}-linux-amd64.AppImage"),
+                format!("mikidraw-{version}-linux-x86_64.AppImage"),
             ];
         }
-        ("linux", Kind::AppImage) => format!("tracedraw-{version}-linux-{a}.AppImage"),
-        ("linux", Kind::Tarball) => format!("tracedraw-{version}-linux-{a}.tar.gz"),
-        ("linux", Kind::Deb) => format!("tracedraw_{version}_{deb}.deb"),
-        ("windows", Kind::Setup) => format!("tracedraw-{version}-windows-{a}-setup.exe"),
-        ("windows", Kind::Portable) => format!("tracedraw-{version}-windows-{a}-portable.zip"),
-        ("macos", Kind::Dmg) => format!("tracedraw-{version}-macos-{a}.dmg"),
+        ("linux", Kind::AppImage) => format!("mikidraw-{version}-linux-{a}.AppImage"),
+        ("linux", Kind::Tarball) => format!("mikidraw-{version}-linux-{a}.tar.gz"),
+        ("linux", Kind::Deb) => format!("mikidraw_{version}_{deb}.deb"),
+        ("windows", Kind::Setup) => format!("mikidraw-{version}-windows-{a}-setup.exe"),
+        ("windows", Kind::Portable) => format!("mikidraw-{version}-windows-{a}-portable.zip"),
+        ("macos", Kind::Dmg) => format!("mikidraw-{version}-macos-{a}.dmg"),
         _ => return Vec::new(),
     };
     vec![one]
@@ -561,7 +561,7 @@ fn appimage_launch(appimage: &std::path::Path) -> Launch {
 /// with a progress window and no questions, closes nothing that is open
 /// (TraceDraw has exited), never restarts the computer and, through
 /// `/relaunch=1`, starts the new TraceDraw when it is done (the
-/// `[Run]` entry of `packaging/windows/tracedraw.iss`). It writes its
+/// `[Run]` entry of `packaging/windows/MikiDraw.iss`). It writes its
 /// log beside itself ([`setup_log`]), so an update that did not finish
 /// can be told at the next start ([`unfinished_update`], #3816).
 fn setup_launch(setup: &std::path::Path) -> Launch {
@@ -1167,7 +1167,7 @@ pub fn clean_leftovers() {
 /// A file an update left beside the program: the old program moved
 /// aside by an update in place, or the thumbnail handler the setup moved
 /// aside because Explorer held it (`tracedraw_thumbnailer.dll.<n>.old`,
-/// see `MoveAsideInUse` in `packaging/windows/tracedraw.iss`, #3816).
+/// see `MoveAsideInUse` in `packaging/windows/MikiDraw.iss`, #3816).
 fn is_leftover(name: &str) -> bool {
     name.ends_with(".old")
         && (name.starts_with(".tracedraw") || name.starts_with("tracedraw_thumbnailer.dll."))
@@ -2005,16 +2005,16 @@ mod tests {
         "prerelease": false,
         "draft": false,
         "assets": [
-            {"name": "tracedraw-0.5.0-linux-arm64.AppImage", "browser_download_url": "https://x/tracedraw-0.5.0-linux-arm64.AppImage", "size": 7, "digest": "sha256:68e481c13fc5dc04ed6b106a9f801e1fa2689889f070a02b4fb89e8cb29c91ef"},
-            {"name": "tracedraw-0.5.0-linux-arm64.tar.gz", "browser_download_url": "https://x/tracedraw-0.5.0-linux-arm64.tar.gz"},
-            {"name": "tracedraw-0.5.0-linux-x86_64.AppImage", "browser_download_url": "https://x/tracedraw-0.5.0-linux-x86_64.AppImage", "size": 5, "digest": "sha256:2CF24DBA5FB0A30E26E83B2AC5B9E29E1B161E5C1FA7425E73043362938B9824"},
-            {"name": "tracedraw-0.5.0-linux-x86_64.tar.gz", "browser_download_url": "https://x/tracedraw-0.5.0-linux-x86_64.tar.gz"},
-            {"name": "tracedraw-0.5.0-macos-arm64.dmg", "browser_download_url": "https://x/tracedraw-0.5.0-macos-arm64.dmg"},
-            {"name": "tracedraw-0.5.0-macos-x86_64.dmg", "browser_download_url": "https://x/tracedraw-0.5.0-macos-x86_64.dmg"},
-            {"name": "tracedraw-0.5.0-windows-x86_64-portable.zip", "browser_download_url": "https://x/tracedraw-0.5.0-windows-x86_64-portable.zip"},
-            {"name": "tracedraw-0.5.0-windows-x86_64-setup.exe", "browser_download_url": "https://x/tracedraw-0.5.0-windows-x86_64-setup.exe"},
-            {"name": "tracedraw_0.5.0_amd64.deb", "browser_download_url": "https://x/tracedraw_0.5.0_amd64.deb"},
-            {"name": "tracedraw_0.5.0_arm64.deb", "browser_download_url": "https://x/tracedraw_0.5.0_arm64.deb"}
+            {"name": "mikidraw-0.5.0-linux-arm64.AppImage", "browser_download_url": "https://x/mikidraw-0.5.0-linux-arm64.AppImage", "size": 7, "digest": "sha256:68e481c13fc5dc04ed6b106a9f801e1fa2689889f070a02b4fb89e8cb29c91ef"},
+            {"name": "mikidraw-0.5.0-linux-arm64.tar.gz", "browser_download_url": "https://x/mikidraw-0.5.0-linux-arm64.tar.gz"},
+            {"name": "mikidraw-0.5.0-linux-x86_64.AppImage", "browser_download_url": "https://x/mikidraw-0.5.0-linux-x86_64.AppImage", "size": 5, "digest": "sha256:2CF24DBA5FB0A30E26E83B2AC5B9E29E1B161E5C1FA7425E73043362938B9824"},
+            {"name": "mikidraw-0.5.0-linux-x86_64.tar.gz", "browser_download_url": "https://x/mikidraw-0.5.0-linux-x86_64.tar.gz"},
+            {"name": "mikidraw-0.5.0-macos-arm64.dmg", "browser_download_url": "https://x/mikidraw-0.5.0-macos-arm64.dmg"},
+            {"name": "mikidraw-0.5.0-macos-x86_64.dmg", "browser_download_url": "https://x/mikidraw-0.5.0-macos-x86_64.dmg"},
+            {"name": "mikidraw-0.5.0-windows-x86_64-portable.zip", "browser_download_url": "https://x/mikidraw-0.5.0-windows-x86_64-portable.zip"},
+            {"name": "mikidraw-0.5.0-windows-x86_64-setup.exe", "browser_download_url": "https://x/mikidraw-0.5.0-windows-x86_64-setup.exe"},
+            {"name": "mikidraw_0.5.0_amd64.deb", "browser_download_url": "https://x/mikidraw_0.5.0_amd64.deb"},
+            {"name": "mikidraw_0.5.0_arm64.deb", "browser_download_url": "https://x/mikidraw_0.5.0_arm64.deb"}
         ]
     }"#;
 
@@ -2052,42 +2052,42 @@ mod tests {
                 "linux",
                 "x86_64",
                 AppImage,
-                "tracedraw-0.5.0-linux-x86_64.AppImage",
+                "mikidraw-0.5.0-linux-x86_64.AppImage",
             ),
             (
                 "linux",
                 "aarch64",
                 AppImage,
-                "tracedraw-0.5.0-linux-arm64.AppImage",
+                "mikidraw-0.5.0-linux-arm64.AppImage",
             ),
             (
                 "linux",
                 "x86_64",
                 Tarball,
-                "tracedraw-0.5.0-linux-x86_64.tar.gz",
+                "mikidraw-0.5.0-linux-x86_64.tar.gz",
             ),
             (
                 "linux",
                 "aarch64",
                 Tarball,
-                "tracedraw-0.5.0-linux-arm64.tar.gz",
+                "mikidraw-0.5.0-linux-arm64.tar.gz",
             ),
-            ("linux", "x86_64", Deb, "tracedraw_0.5.0_amd64.deb"),
-            ("linux", "aarch64", Deb, "tracedraw_0.5.0_arm64.deb"),
+            ("linux", "x86_64", Deb, "mikidraw_0.5.0_amd64.deb"),
+            ("linux", "aarch64", Deb, "mikidraw_0.5.0_arm64.deb"),
             (
                 "windows",
                 "x86_64",
                 Setup,
-                "tracedraw-0.5.0-windows-x86_64-setup.exe",
+                "mikidraw-0.5.0-windows-x86_64-setup.exe",
             ),
             (
                 "windows",
                 "x86_64",
                 Portable,
-                "tracedraw-0.5.0-windows-x86_64-portable.zip",
+                "mikidraw-0.5.0-windows-x86_64-portable.zip",
             ),
-            ("macos", "aarch64", Dmg, "tracedraw-0.5.0-macos-arm64.dmg"),
-            ("macos", "x86_64", Dmg, "tracedraw-0.5.0-macos-x86_64.dmg"),
+            ("macos", "aarch64", Dmg, "mikidraw-0.5.0-macos-arm64.dmg"),
+            ("macos", "x86_64", Dmg, "mikidraw-0.5.0-macos-x86_64.dmg"),
         ];
         for (os, arch, kind, want) in cases {
             assert_eq!(
@@ -2122,20 +2122,20 @@ mod tests {
             "prerelease": false,
             "draft": false,
             "assets": [
-                {"name": "tracedraw-0.5.0-windows-x86-portable.zip", "browser_download_url": "https://x/tracedraw-0.5.0-windows-x86-portable.zip"},
-                {"name": "tracedraw-0.5.0-windows-x86-setup.exe", "browser_download_url": "https://x/tracedraw-0.5.0-windows-x86-setup.exe"},
-                {"name": "tracedraw-0.5.0-windows-x86_64-portable.zip", "browser_download_url": "https://x/tracedraw-0.5.0-windows-x86_64-portable.zip"},
-                {"name": "tracedraw-0.5.0-windows-x86_64-setup.exe", "browser_download_url": "https://x/tracedraw-0.5.0-windows-x86_64-setup.exe"}
+                {"name": "mikidraw-0.5.0-windows-x86-portable.zip", "browser_download_url": "https://x/mikidraw-0.5.0-windows-x86-portable.zip"},
+                {"name": "mikidraw-0.5.0-windows-x86-setup.exe", "browser_download_url": "https://x/mikidraw-0.5.0-windows-x86-setup.exe"},
+                {"name": "mikidraw-0.5.0-windows-x86_64-portable.zip", "browser_download_url": "https://x/mikidraw-0.5.0-windows-x86_64-portable.zip"},
+                {"name": "mikidraw-0.5.0-windows-x86_64-setup.exe", "browser_download_url": "https://x/mikidraw-0.5.0-windows-x86_64-setup.exe"}
             ]
         }"#;
         let cases = [
-            ("x86", Setup, "tracedraw-0.5.0-windows-x86-setup.exe"),
-            ("x86", Portable, "tracedraw-0.5.0-windows-x86-portable.zip"),
-            ("x86_64", Setup, "tracedraw-0.5.0-windows-x86_64-setup.exe"),
+            ("x86", Setup, "mikidraw-0.5.0-windows-x86-setup.exe"),
+            ("x86", Portable, "mikidraw-0.5.0-windows-x86-portable.zip"),
+            ("x86_64", Setup, "mikidraw-0.5.0-windows-x86_64-setup.exe"),
             (
                 "x86_64",
                 Portable,
-                "tracedraw-0.5.0-windows-x86_64-portable.zip",
+                "mikidraw-0.5.0-windows-x86_64-portable.zip",
             ),
         ];
         for (arch, kind, want) in cases {
@@ -2161,13 +2161,13 @@ mod tests {
     #[test]
     fn the_release_builds_the_32_bit_windows_files() {
         let ci = include_str!("../../../.github/workflows/build.yml");
-        let iss = include_str!("../../../packaging/windows/tracedraw.iss");
+        let iss = include_str!("../../../packaging/windows/MikiDraw.iss");
         let cargo = include_str!("../../../.cargo/config.toml");
         assert!(ci.contains("target: i686-pc-windows-msvc"));
         assert!(ci.contains(r#"$arch = if ("${{ matrix.target }}" -like "i686-*") { "x86" }"#));
         assert!(ci.contains("/DArch=$arch"));
         assert!(ci.contains("-windows-$arch-portable.zip"));
-        assert!(iss.contains("OutputBaseFilename=tracedraw-{#Version}-windows-{#Arch}-setup"));
+        assert!(iss.contains("OutputBaseFilename=mikidraw-{#Version}-windows-{#Arch}-setup"));
         assert!(iss.contains("#if Arch == \"x86\"\n"));
         assert!(iss.contains("ArchitecturesAllowed=x86compatible\n"));
         assert!(iss.contains("if IsWin64 then"));
@@ -2177,11 +2177,11 @@ mod tests {
         // What those make for a version is what the updater asks for.
         assert_eq!(
             asset_names("0.5.0", "windows", "x86", Kind::Setup),
-            vec!["tracedraw-0.5.0-windows-x86-setup.exe".to_string()]
+            vec!["mikidraw-0.5.0-windows-x86-setup.exe".to_string()]
         );
         assert_eq!(
             asset_names("0.5.0", "windows", "x86", Kind::Portable),
-            vec!["tracedraw-0.5.0-windows-x86-portable.zip".to_string()]
+            vec!["mikidraw-0.5.0-windows-x86-portable.zip".to_string()]
         );
     }
 
@@ -2286,8 +2286,8 @@ mod tests {
         assert!(r.installer.is_none(), "no install in place either");
         // Names that only end like this system's file do not count.
         let lookalike = SAMPLE.replace(
-            "tracedraw-0.5.0-linux-x86_64.AppImage\", \"browser",
-            "tracedraw-0.5.0-linux-x86_64.AppImage.zsync\", \"browser",
+            "mikidraw-0.5.0-linux-x86_64.AppImage\", \"browser",
+            "mikidraw-0.5.0-linux-x86_64.AppImage.zsync\", \"browser",
         );
         assert_eq!(pick_in(&lookalike, "linux", "x86_64", AppImage), None);
     }
@@ -2303,33 +2303,33 @@ mod tests {
         let renamed = SAMPLE.replace("linux-x86_64.AppImage", "linux-amd64.AppImage");
         assert_eq!(
             pick_in(&renamed, "linux", "x86_64", AppImage).as_deref(),
-            Some("tracedraw-0.5.0-linux-amd64.AppImage")
+            Some("mikidraw-0.5.0-linux-amd64.AppImage")
         );
         let p = parse_latest(&renamed, "0.4.0", "linux", "x86_64", AppImage)
             .expect("parses")
             .expect("newer")
             .installer
             .expect("appimage");
-        assert_eq!(p.url, "https://x/tracedraw-0.5.0-linux-amd64.AppImage");
+        assert_eq!(p.url, "https://x/mikidraw-0.5.0-linux-amd64.AppImage");
         assert_eq!(p.size, 5);
         // The tar.gz keeps its name; arm64 is unchanged.
         assert_eq!(
             pick_in(&renamed, "linux", "x86_64", Tarball).as_deref(),
-            Some("tracedraw-0.5.0-linux-x86_64.tar.gz")
+            Some("mikidraw-0.5.0-linux-x86_64.tar.gz")
         );
         assert_eq!(
             pick_in(&renamed, "linux", "aarch64", AppImage).as_deref(),
-            Some("tracedraw-0.5.0-linux-arm64.AppImage")
+            Some("mikidraw-0.5.0-linux-arm64.AppImage")
         );
         // With both names in a release the amd64 one wins, in any order.
         let both = SAMPLE.replace(
-            r#"{"name": "tracedraw-0.5.0-linux-x86_64.tar.gz""#,
-            r#"{"name": "tracedraw-0.5.0-linux-amd64.AppImage", "browser_download_url": "https://x/tracedraw-0.5.0-linux-amd64.AppImage"},
-            {"name": "tracedraw-0.5.0-linux-x86_64.tar.gz""#,
+            r#"{"name": "mikidraw-0.5.0-linux-x86_64.tar.gz""#,
+            r#"{"name": "mikidraw-0.5.0-linux-amd64.AppImage", "browser_download_url": "https://x/mikidraw-0.5.0-linux-amd64.AppImage"},
+            {"name": "mikidraw-0.5.0-linux-x86_64.tar.gz""#,
         );
         assert_eq!(
             pick_in(&both, "linux", "x86_64", AppImage).as_deref(),
-            Some("tracedraw-0.5.0-linux-amd64.AppImage")
+            Some("mikidraw-0.5.0-linux-amd64.AppImage")
         );
         let reversed = {
             let mut v: serde_json::Value = serde_json::from_str(&both).expect("json");
@@ -2338,12 +2338,12 @@ mod tests {
         };
         assert_eq!(
             pick_in(&reversed, "linux", "x86_64", AppImage).as_deref(),
-            Some("tracedraw-0.5.0-linux-amd64.AppImage")
+            Some("mikidraw-0.5.0-linux-amd64.AppImage")
         );
         // Names that only end like the file do not count.
         let lookalike = renamed.replace(
-            "tracedraw-0.5.0-linux-amd64.AppImage\", \"browser",
-            "tracedraw-0.5.0-linux-amd64.AppImage.zsync\", \"browser",
+            "mikidraw-0.5.0-linux-amd64.AppImage\", \"browser",
+            "mikidraw-0.5.0-linux-amd64.AppImage.zsync\", \"browser",
         );
         assert_eq!(pick_in(&lookalike, "linux", "x86_64", AppImage), None);
         // What an updater of 0.19.8 does: the first AppImage of the list
@@ -2358,7 +2358,7 @@ mod tests {
         names.sort_unstable();
         assert_eq!(
             names.iter().find(|n| n.ends_with(".AppImage")).copied(),
-            Some("tracedraw-0.5.0-linux-amd64.AppImage")
+            Some("mikidraw-0.5.0-linux-amd64.AppImage")
         );
         // The release script gives the x86_64 AppImage that name.
         let script = include_str!("../../../packaging/linux/build-appimage.sh");
@@ -2415,7 +2415,7 @@ mod tests {
             .expect("parses")
             .expect("newer");
         let p = r.installer.expect("appimage");
-        assert_eq!(p.url, "https://x/tracedraw-0.5.0-linux-x86_64.AppImage");
+        assert_eq!(p.url, "https://x/mikidraw-0.5.0-linux-x86_64.AppImage");
         assert_eq!(p.size, 5);
         assert_eq!(
             p.sha256,
@@ -2436,7 +2436,7 @@ mod tests {
             .expect("newer")
             .installer
             .expect("appimage");
-        assert_eq!(arm.url, "https://x/tracedraw-0.5.0-linux-arm64.AppImage");
+        assert_eq!(arm.url, "https://x/mikidraw-0.5.0-linux-arm64.AppImage");
         assert_eq!(arm.size, 7);
         assert!(arm.sha256.starts_with("68e481c1"));
         let bad = SAMPLE.replace("sha256:2CF2", "md5:2CF2");
@@ -2516,13 +2516,13 @@ mod tests {
                 &format!("{from}, \"size\": 9, \"digest\": \"sha256:{hex}\""),
             )
         };
-        let setup = with_digest("tracedraw-0.5.0-windows-x86_64-setup.exe");
+        let setup = with_digest("mikidraw-0.5.0-windows-x86_64-setup.exe");
         let p = parse_latest(&setup, "0.4.0", "windows", "x86_64", Kind::Setup)
             .expect("parses")
             .expect("newer")
             .installer
             .expect("setup with digest");
-        assert_eq!(p.url, "https://x/tracedraw-0.5.0-windows-x86_64-setup.exe");
+        assert_eq!(p.url, "https://x/mikidraw-0.5.0-windows-x86_64-setup.exe");
         assert_eq!((p.size, p.sha256.as_str()), (9, hex));
         // The files of other kinds of copy have no digest here, and a
         // release without the digest only gets Download.
@@ -2533,13 +2533,13 @@ mod tests {
         let plain = parse_latest(SAMPLE, "0.4.0", "windows", "x86_64", Kind::Setup);
         assert!(plain.expect("parses").expect("newer").installer.is_none());
 
-        let dmg = with_digest("tracedraw-0.5.0-macos-arm64.dmg");
+        let dmg = with_digest("mikidraw-0.5.0-macos-arm64.dmg");
         let p = parse_latest(&dmg, "0.4.0", "macos", "aarch64", Kind::Dmg)
             .expect("parses")
             .expect("newer")
             .installer
             .expect("disk image with digest");
-        assert_eq!(p.url, "https://x/tracedraw-0.5.0-macos-arm64.dmg");
+        assert_eq!(p.url, "https://x/mikidraw-0.5.0-macos-arm64.dmg");
         // Another processor's image is never the one.
         let r = parse_latest(&dmg, "0.4.0", "macos", "x86_64", Kind::Dmg).expect("parses");
         assert!(r.expect("newer").installer.is_none());
@@ -2660,7 +2660,7 @@ mod tests {
                 r"/LOG=C:\Users\Ana Maria\Temp\TraceDraw-0.29.0-setup.log"
             ]
         );
-        let iss = include_str!("../../../packaging/windows/tracedraw.iss");
+        let iss = include_str!("../../../packaging/windows/MikiDraw.iss");
         assert!(
             iss.contains("{param:relaunch|0}"),
             "tracedraw.iss reads /relaunch"
@@ -2727,21 +2727,21 @@ mod tests {
                 "linux",
                 "x86_64",
                 Kind::Tarball,
-                "tracedraw-0.5.0-linux-x86_64.tar.gz",
+                "mikidraw-0.5.0-linux-x86_64.tar.gz",
             ),
             (
                 "linux",
                 "aarch64",
                 Kind::Tarball,
-                "tracedraw-0.5.0-linux-arm64.tar.gz",
+                "mikidraw-0.5.0-linux-arm64.tar.gz",
             ),
-            ("linux", "x86_64", Kind::Deb, "tracedraw_0.5.0_amd64.deb"),
-            ("linux", "aarch64", Kind::Deb, "tracedraw_0.5.0_arm64.deb"),
+            ("linux", "x86_64", Kind::Deb, "mikidraw_0.5.0_amd64.deb"),
+            ("linux", "aarch64", Kind::Deb, "mikidraw_0.5.0_arm64.deb"),
             (
                 "windows",
                 "x86_64",
                 Kind::Portable,
-                "tracedraw-0.5.0-windows-x86_64-portable.zip",
+                "mikidraw-0.5.0-windows-x86_64-portable.zip",
             ),
         ];
         for (os, arch, kind, file) in cases {
@@ -3375,7 +3375,7 @@ mod tests {
     /// running version tells that the update did not finish.
     #[test]
     fn an_update_held_up_by_a_file_in_use_goes_on_or_says_so() {
-        let iss = include_str!("../../../packaging/windows/tracedraw.iss");
+        let iss = include_str!("../../../packaging/windows/MikiDraw.iss");
         assert!(iss.contains("CloseApplicationsFilter=*.exe\n"));
         assert!(iss.contains("if CurStep = ssInstall then\n    MoveAsideInUse('tracedraw_thumbnailer.dll')"));
         assert!(iss.contains("Aside := Path + '.' + IntToStr(N) + '.old';"));

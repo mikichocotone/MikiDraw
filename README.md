@@ -20,3 +20,5 @@ Pegue o instalador (`-setup.exe`) ou o `.zip` portátil na aba
 
 Dupla licença MIT / Apache-2.0 (veja `LICENSE-MIT` e `LICENSE-APACHE`).
 Baseado no TraceDraw: veja `ATTRIBUTION.md`, `README-TraceDraw.md` e `CLEANROOM.md`.
+
+MikiDraw é mantido por [Miki Chocotone](https://github.com/mikichocotone), com o Claude (Anthropic) como coautor.

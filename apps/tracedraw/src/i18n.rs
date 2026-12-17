@@ -388,7 +388,7 @@ pub fn best_language<S: AsRef<str>>(locales: &[S]) -> Option<&'static str> {
 /// The interface language for a Windows language identifier (LANGID,
 /// as `GetUserDefaultUILanguage` gives it). The installer has the same
 /// table in Pascal (`AppLanguageForLangId` in
-/// `packaging/windows/tracedraw.iss`); a test keeps the two equal.
+/// `packaging/windows/MikiDraw.iss`); a test keeps the two equal.
 #[cfg_attr(not(windows), allow(dead_code))]
 pub fn language_for_langid(id: u16) -> Option<&'static str> {
     let primary = id & 0x3ff;
@@ -629,7 +629,7 @@ mod tests {
     /// list of languages to pick from is ours.
     #[test]
     fn the_installer_maps_languages_as_the_app_does() {
-        let iss = include_str!("../../../packaging/windows/tracedraw.iss");
+        let iss = include_str!("../../../packaging/windows/MikiDraw.iss");
         let mut primaries = Vec::new();
         for line in iss.lines() {
             let line = line.trim();
