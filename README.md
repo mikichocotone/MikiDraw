@@ -22,3 +22,12 @@ Dupla licença MIT / Apache-2.0 (veja `LICENSE-MIT` e `LICENSE-APACHE`).
 Baseado no TraceDraw: veja `ATTRIBUTION.md`, `README-TraceDraw.md` e `CLEANROOM.md`.
 
 MikiDraw é mantido por [Miki Chocotone](https://github.com/mikichocotone), com o Claude (Anthropic) como coautor.
+
+## Agradecimento
+
+Boa parte deste projeto foi escrita em parceria com o [Claude](https://claude.ai), o
+assistente de IA da [Anthropic](https://www.anthropic.com), usando o Claude Code.
+Obrigado à Anthropic por criar uma ferramenta que ajuda a transformar ideias em
+software de verdade. O Claude aparece como coautor nos commits
+(`Co-Authored-By`). Este é um projeto independente: não é afiliado nem endossado
+pela Anthropic.
