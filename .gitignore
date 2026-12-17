@@ -1,0 +1,15 @@
+/target
+*.swp
+.DS_Store
+/corpus/
+/site
+# The Android build (scripts/android/build.sh).
+/dist-android/
+
+# Binários e builds locais (vão na aba Releases, não no git)
+/releases/
+*.exe
+*.zip
+*.msi
+/MikiDraw-IDV/png/*.tmp
+.env
